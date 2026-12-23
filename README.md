@@ -1,26 +1,17 @@
-## DB
-BIRD sqlite를 postgresql로 변환하여 사용 (train 데이터셋에서 synthea, movie_3)  
-paper : https://arxiv.org/pdf/2305.03111  
-code : https://bird-bench.github.io/
+uv sync
 
-# DB -> OWL 변환
-RIGOR 사용(claude-opus-5-5)
-paper : https://arxiv.org/abs/2506.01232  
-code : https://github.com/NadeenAhmad/RIGOR
+data 폴더 : Db 변환, 데이터 정제
 
-## 실험 대상
-클로드 LLM : claude-sonnet-5-5, claude-haiku-5-5
-1. SQL 랭체인 에이전트(클로드) + DB
-2. SPARQL 랭체인 에이전트(클로드) + OWL 검색 결과 -> SQL 랭체인 에이전트(클로드) + DB
-3. SPARQL 랭체인 에이전트(클로드) + Ontop(OWL,R2RML)+ DB
+src/ontlogy_ver2/connector : DB 커넥터, LLM 객체 생성 
+src/ontlogy_ver2/gen ontology : 온톨로지 생성 저장 파이프라인
 
-### 실험 터미널
-```
-AGENT_KIND=sql PG_DB=movie_3 caffeinate -i python main.py
-AGENT_KIND=sparql PG_DB=movie_3 caffeinate python main.py
-AGENT_KIND=ontop  PG_DB=movie_3 caffeinate python main.py
+오라클 12 이상 사용
+https://docs.oracle.com/en/database/oracle/oracle-database/26/rdfrm/book-index.html
 
-AGENT_KIND=sql PG_DB=synthea caffeinate python main.py
-AGENT_KIND=sparql PG_DB=synthea caffeinate python main.py
-AGENT_KIND=ontop  PG_DB=synthea caffeinate python main.py
-```
+bird 훈련 데이터셋에서 벤치마킹용 DB 선택 기준
+테이블 수, 외래키 수, 복합 FK수
+
+테이블, 외래키 수 기준 top2 : works_cycles, mondial_geo
+복합 외래키 수 기준 top2: hockey, mondial_geo
+기존 데이터 top2: synthea, movie_3
+
