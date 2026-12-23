@@ -1,0 +1,407 @@
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <http://example.org/ontology#> .
+@prefix map: <http://example.org/hockey/mapping#> .
+
+map:TM_AwardsCoaches a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT t.*, RAWTOHEX(STANDARD_HASH(TO_CHAR(\"coachID\") || '|' || TO_CHAR(\"award\") || '|' || TO_CHAR(\"year\") || '|' || TO_CHAR(\"lgID\") || '|' || TO_CHAR(\"note\"), 'MD5')) || '_' || TO_CHAR(ROW_NUMBER() OVER (PARTITION BY STANDARD_HASH(TO_CHAR(\"coachID\") || '|' || TO_CHAR(\"award\") || '|' || TO_CHAR(\"year\") || '|' || TO_CHAR(\"lgID\") || '|' || TO_CHAR(\"note\"), 'MD5') ORDER BY NULL)) AS \"_rowid\" FROM \"HOCKEY\".\"AwardsCoaches\" t" ] ;
+    rr:subjectMap [ rr:template "http://example.org/hockey/resource/AwardsCoaches/{\"_rowid\"}" ; rr:class <http://example.org/ontology#AwardsCoaches> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#AwardsCoaches_coachID> ; rr:objectMap [ rr:column "\"coachID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#AwardsCoaches_award> ; rr:objectMap [ rr:column "\"award\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#AwardsCoaches_year> ; rr:objectMap [ rr:column "\"year\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#AwardsCoaches_lgID> ; rr:objectMap [ rr:column "\"lgID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#AwardsCoaches_note> ; rr:objectMap [ rr:column "\"note\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_AwardsMisc a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"HOCKEY\".\"AwardsMisc\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/hockey/resource/AwardsMisc/{\"name\"}" ; rr:class <http://example.org/ontology#AwardsMisc> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#AwardsMisc_name> ; rr:objectMap [ rr:column "\"name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#AwardsMisc_ID> ; rr:objectMap [ rr:column "\"ID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#AwardsMisc_award> ; rr:objectMap [ rr:column "\"award\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#AwardsMisc_year> ; rr:objectMap [ rr:column "\"year\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#AwardsMisc_lgID> ; rr:objectMap [ rr:column "\"lgID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#AwardsMisc_note> ; rr:objectMap [ rr:column "\"note\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_AwardsPlayers a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"HOCKEY\".\"AwardsPlayers\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/hockey/resource/AwardsPlayers/{\"playerID\"}/{\"award\"}/{\"year\"}" ; rr:class <http://example.org/ontology#AwardsPlayers> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#AwardsPlayers_playerID> ; rr:objectMap [ rr:column "\"playerID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#AwardsPlayers_award> ; rr:objectMap [ rr:column "\"award\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#AwardsPlayers_year> ; rr:objectMap [ rr:column "\"year\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#AwardsPlayers_lgID> ; rr:objectMap [ rr:column "\"lgID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#AwardsPlayers_note> ; rr:objectMap [ rr:column "\"note\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#AwardsPlayers_pos> ; rr:objectMap [ rr:column "\"pos\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_Coaches a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"HOCKEY\".\"Coaches\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/hockey/resource/Coaches/{\"coachID\"}/{\"year\"}/{\"tmID\"}/{\"stint\"}" ; rr:class <http://example.org/ontology#Coaches> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Coaches_coachID> ; rr:objectMap [ rr:column "\"coachID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Coaches_year> ; rr:objectMap [ rr:column "\"year\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Coaches_tmID> ; rr:objectMap [ rr:column "\"tmID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Coaches_lgID> ; rr:objectMap [ rr:column "\"lgID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Coaches_stint> ; rr:objectMap [ rr:column "\"stint\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Coaches_notes> ; rr:objectMap [ rr:column "\"notes\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Coaches_g> ; rr:objectMap [ rr:column "\"g\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Coaches_w> ; rr:objectMap [ rr:column "\"w\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Coaches_l> ; rr:objectMap [ rr:column "\"l\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Coaches_t> ; rr:objectMap [ rr:column "\"t\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Coaches_postg> ; rr:objectMap [ rr:column "\"postg\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Coaches_postw> ; rr:objectMap [ rr:column "\"postw\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Coaches_postl> ; rr:objectMap [ rr:column "\"postl\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Coaches_postt> ; rr:objectMap [ rr:column "\"postt\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Coaches_hasTeams> ; rr:objectMap [ rr:template "http://example.org/hockey/resource/Teams/{\"year\"}/{\"tmID\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_CombinedShutouts a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT t.*, RAWTOHEX(STANDARD_HASH(TO_CHAR(\"year\") || '|' || TO_CHAR(\"month\") || '|' || TO_CHAR(\"date\") || '|' || TO_CHAR(\"tmID\") || '|' || TO_CHAR(\"oppID\") || '|' || TO_CHAR(\"R/P\") || '|' || TO_CHAR(\"IDgoalie1\") || '|' || TO_CHAR(\"IDgoalie2\"), 'MD5')) || '_' || TO_CHAR(ROW_NUMBER() OVER (PARTITION BY STANDARD_HASH(TO_CHAR(\"year\") || '|' || TO_CHAR(\"month\") || '|' || TO_CHAR(\"date\") || '|' || TO_CHAR(\"tmID\") || '|' || TO_CHAR(\"oppID\") || '|' || TO_CHAR(\"R/P\") || '|' || TO_CHAR(\"IDgoalie1\") || '|' || TO_CHAR(\"IDgoalie2\"), 'MD5') ORDER BY NULL)) AS \"_rowid\" FROM \"HOCKEY\".\"CombinedShutouts\" t" ] ;
+    rr:subjectMap [ rr:template "http://example.org/hockey/resource/CombinedShutouts/{\"_rowid\"}" ; rr:class <http://example.org/ontology#CombinedShutouts> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CombinedShutouts_year> ; rr:objectMap [ rr:column "\"year\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CombinedShutouts_month> ; rr:objectMap [ rr:column "\"month\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CombinedShutouts_date> ; rr:objectMap [ rr:column "\"date\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CombinedShutouts_tmID> ; rr:objectMap [ rr:column "\"tmID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CombinedShutouts_oppID> ; rr:objectMap [ rr:column "\"oppID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CombinedShutouts_R_P> ; rr:objectMap [ rr:column "\"R/P\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CombinedShutouts_IDgoalie1> ; rr:objectMap [ rr:column "\"IDgoalie1\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CombinedShutouts_IDgoalie2> ; rr:objectMap [ rr:column "\"IDgoalie2\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_Goalies a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"HOCKEY\".\"Goalies\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/hockey/resource/Goalies/{\"playerID\"}/{\"year\"}/{\"stint\"}" ; rr:class <http://example.org/ontology#Goalies> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_playerID> ; rr:objectMap [ rr:column "\"playerID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_year> ; rr:objectMap [ rr:column "\"year\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_stint> ; rr:objectMap [ rr:column "\"stint\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_tmID> ; rr:objectMap [ rr:column "\"tmID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_lgID> ; rr:objectMap [ rr:column "\"lgID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_GP> ; rr:objectMap [ rr:column "\"GP\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_Min> ; rr:objectMap [ rr:column "\"Min\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_W> ; rr:objectMap [ rr:column "\"W\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_L> ; rr:objectMap [ rr:column "\"L\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_T_OL> ; rr:objectMap [ rr:column "\"T/OL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_ENG> ; rr:objectMap [ rr:column "\"ENG\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_SHO> ; rr:objectMap [ rr:column "\"SHO\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_GA> ; rr:objectMap [ rr:column "\"GA\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_SA> ; rr:objectMap [ rr:column "\"SA\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_PostGP> ; rr:objectMap [ rr:column "\"PostGP\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_PostMin> ; rr:objectMap [ rr:column "\"PostMin\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_PostW> ; rr:objectMap [ rr:column "\"PostW\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_PostL> ; rr:objectMap [ rr:column "\"PostL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_PostT> ; rr:objectMap [ rr:column "\"PostT\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_PostENG> ; rr:objectMap [ rr:column "\"PostENG\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_PostSHO> ; rr:objectMap [ rr:column "\"PostSHO\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_PostGA> ; rr:objectMap [ rr:column "\"PostGA\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_PostSA> ; rr:objectMap [ rr:column "\"PostSA\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Goalies_hasTeams> ; rr:objectMap [ rr:template "http://example.org/hockey/resource/Teams/{\"year\"}/{\"tmID\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_GoaliesSC a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"HOCKEY\".\"GoaliesSC\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/hockey/resource/GoaliesSC/{\"playerID\"}/{\"year\"}" ; rr:class <http://example.org/ontology#GoaliesSC> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#GoaliesSC_playerID> ; rr:objectMap [ rr:column "\"playerID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#GoaliesSC_year> ; rr:objectMap [ rr:column "\"year\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#GoaliesSC_tmID> ; rr:objectMap [ rr:column "\"tmID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#GoaliesSC_lgID> ; rr:objectMap [ rr:column "\"lgID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#GoaliesSC_GP> ; rr:objectMap [ rr:column "\"GP\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#GoaliesSC_Min> ; rr:objectMap [ rr:column "\"Min\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#GoaliesSC_W> ; rr:objectMap [ rr:column "\"W\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#GoaliesSC_L> ; rr:objectMap [ rr:column "\"L\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#GoaliesSC_T> ; rr:objectMap [ rr:column "\"T\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#GoaliesSC_SHO> ; rr:objectMap [ rr:column "\"SHO\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#GoaliesSC_GA> ; rr:objectMap [ rr:column "\"GA\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#GoaliesSC_hasTeams> ; rr:objectMap [ rr:template "http://example.org/hockey/resource/Teams/{\"year\"}/{\"tmID\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_GoaliesShootout a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT t.*, RAWTOHEX(STANDARD_HASH(TO_CHAR(\"playerID\") || '|' || TO_CHAR(\"year\") || '|' || TO_CHAR(\"stint\") || '|' || TO_CHAR(\"tmID\") || '|' || TO_CHAR(\"W\") || '|' || TO_CHAR(\"L\") || '|' || TO_CHAR(\"SA\") || '|' || TO_CHAR(\"GA\"), 'MD5')) || '_' || TO_CHAR(ROW_NUMBER() OVER (PARTITION BY STANDARD_HASH(TO_CHAR(\"playerID\") || '|' || TO_CHAR(\"year\") || '|' || TO_CHAR(\"stint\") || '|' || TO_CHAR(\"tmID\") || '|' || TO_CHAR(\"W\") || '|' || TO_CHAR(\"L\") || '|' || TO_CHAR(\"SA\") || '|' || TO_CHAR(\"GA\"), 'MD5') ORDER BY NULL)) AS \"_rowid\" FROM \"HOCKEY\".\"GoaliesShootout\" t" ] ;
+    rr:subjectMap [ rr:template "http://example.org/hockey/resource/GoaliesShootout/{\"_rowid\"}" ; rr:class <http://example.org/ontology#GoaliesShootout> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#GoaliesShootout_playerID> ; rr:objectMap [ rr:column "\"playerID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#GoaliesShootout_year> ; rr:objectMap [ rr:column "\"year\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#GoaliesShootout_stint> ; rr:objectMap [ rr:column "\"stint\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#GoaliesShootout_tmID> ; rr:objectMap [ rr:column "\"tmID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#GoaliesShootout_W> ; rr:objectMap [ rr:column "\"W\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#GoaliesShootout_L> ; rr:objectMap [ rr:column "\"L\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#GoaliesShootout_SA> ; rr:objectMap [ rr:column "\"SA\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#GoaliesShootout_GA> ; rr:objectMap [ rr:column "\"GA\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#GoaliesShootout_hasTeams> ; rr:objectMap [ rr:template "http://example.org/hockey/resource/Teams/{\"year\"}/{\"tmID\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_HOF a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"HOCKEY\".\"HOF\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/hockey/resource/HOF/{\"hofID\"}" ; rr:class <http://example.org/ontology#HOF> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#HOF_year> ; rr:objectMap [ rr:column "\"year\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#HOF_hofID> ; rr:objectMap [ rr:column "\"hofID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#HOF_name> ; rr:objectMap [ rr:column "\"name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#HOF_category> ; rr:objectMap [ rr:column "\"category\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_Master a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT t.*, RAWTOHEX(STANDARD_HASH(TO_CHAR(\"playerID\") || '|' || TO_CHAR(\"coachID\") || '|' || TO_CHAR(\"hofID\") || '|' || TO_CHAR(\"firstName\") || '|' || TO_CHAR(\"lastName\") || '|' || TO_CHAR(\"nameNote\") || '|' || TO_CHAR(\"nameGiven\") || '|' || TO_CHAR(\"nameNick\") || '|' || TO_CHAR(\"height\") || '|' || TO_CHAR(\"weight\") || '|' || TO_CHAR(\"shootCatch\") || '|' || TO_CHAR(\"legendsID\") || '|' || TO_CHAR(\"ihdbID\") || '|' || TO_CHAR(\"hrefID\") || '|' || TO_CHAR(\"firstNHL\") || '|' || TO_CHAR(\"lastNHL\") || '|' || TO_CHAR(\"firstWHA\") || '|' || TO_CHAR(\"lastWHA\") || '|' || TO_CHAR(\"pos\") || '|' || TO_CHAR(\"birthYear\") || '|' || TO_CHAR(\"birthMon\") || '|' || TO_CHAR(\"birthDay\") || '|' || TO_CHAR(\"birthCountry\") || '|' || TO_CHAR(\"birthState\") || '|' || TO_CHAR(\"birthCity\") || '|' || TO_CHAR(\"deathYear\") || '|' || TO_CHAR(\"deathMon\") || '|' || TO_CHAR(\"deathDay\") || '|' || TO_CHAR(\"deathCountry\") || '|' || TO_CHAR(\"deathState\") || '|' || TO_CHAR(\"deathCity\"), 'MD5')) || '_' || TO_CHAR(ROW_NUMBER() OVER (PARTITION BY STANDARD_HASH(TO_CHAR(\"playerID\") || '|' || TO_CHAR(\"coachID\") || '|' || TO_CHAR(\"hofID\") || '|' || TO_CHAR(\"firstName\") || '|' || TO_CHAR(\"lastName\") || '|' || TO_CHAR(\"nameNote\") || '|' || TO_CHAR(\"nameGiven\") || '|' || TO_CHAR(\"nameNick\") || '|' || TO_CHAR(\"height\") || '|' || TO_CHAR(\"weight\") || '|' || TO_CHAR(\"shootCatch\") || '|' || TO_CHAR(\"legendsID\") || '|' || TO_CHAR(\"ihdbID\") || '|' || TO_CHAR(\"hrefID\") || '|' || TO_CHAR(\"firstNHL\") || '|' || TO_CHAR(\"lastNHL\") || '|' || TO_CHAR(\"firstWHA\") || '|' || TO_CHAR(\"lastWHA\") || '|' || TO_CHAR(\"pos\") || '|' || TO_CHAR(\"birthYear\") || '|' || TO_CHAR(\"birthMon\") || '|' || TO_CHAR(\"birthDay\") || '|' || TO_CHAR(\"birthCountry\") || '|' || TO_CHAR(\"birthState\") || '|' || TO_CHAR(\"birthCity\") || '|' || TO_CHAR(\"deathYear\") || '|' || TO_CHAR(\"deathMon\") || '|' || TO_CHAR(\"deathDay\") || '|' || TO_CHAR(\"deathCountry\") || '|' || TO_CHAR(\"deathState\") || '|' || TO_CHAR(\"deathCity\"), 'MD5') ORDER BY NULL)) AS \"_rowid\" FROM \"HOCKEY\".\"Master\" t" ] ;
+    rr:subjectMap [ rr:template "http://example.org/hockey/resource/Master/{\"_rowid\"}" ; rr:class <http://example.org/ontology#Master> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_playerID> ; rr:objectMap [ rr:column "\"playerID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_coachID> ; rr:objectMap [ rr:column "\"coachID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_hofID> ; rr:objectMap [ rr:column "\"hofID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_firstName> ; rr:objectMap [ rr:column "\"firstName\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_lastName> ; rr:objectMap [ rr:column "\"lastName\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_nameNote> ; rr:objectMap [ rr:column "\"nameNote\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_nameGiven> ; rr:objectMap [ rr:column "\"nameGiven\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_nameNick> ; rr:objectMap [ rr:column "\"nameNick\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_height> ; rr:objectMap [ rr:column "\"height\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_weight> ; rr:objectMap [ rr:column "\"weight\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_shootCatch> ; rr:objectMap [ rr:column "\"shootCatch\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_legendsID> ; rr:objectMap [ rr:column "\"legendsID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_ihdbID> ; rr:objectMap [ rr:column "\"ihdbID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_hrefID> ; rr:objectMap [ rr:column "\"hrefID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_firstNHL> ; rr:objectMap [ rr:column "\"firstNHL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_lastNHL> ; rr:objectMap [ rr:column "\"lastNHL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_firstWHA> ; rr:objectMap [ rr:column "\"firstWHA\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_lastWHA> ; rr:objectMap [ rr:column "\"lastWHA\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_pos> ; rr:objectMap [ rr:column "\"pos\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_birthYear> ; rr:objectMap [ rr:column "\"birthYear\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_birthMon> ; rr:objectMap [ rr:column "\"birthMon\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_birthDay> ; rr:objectMap [ rr:column "\"birthDay\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_birthCountry> ; rr:objectMap [ rr:column "\"birthCountry\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_birthState> ; rr:objectMap [ rr:column "\"birthState\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_birthCity> ; rr:objectMap [ rr:column "\"birthCity\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_deathYear> ; rr:objectMap [ rr:column "\"deathYear\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_deathMon> ; rr:objectMap [ rr:column "\"deathMon\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_deathDay> ; rr:objectMap [ rr:column "\"deathDay\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_deathCountry> ; rr:objectMap [ rr:column "\"deathCountry\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_deathState> ; rr:objectMap [ rr:column "\"deathState\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Master_deathCity> ; rr:objectMap [ rr:column "\"deathCity\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_Scoring a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT t.*, RAWTOHEX(STANDARD_HASH(TO_CHAR(\"playerID\") || '|' || TO_CHAR(\"year\") || '|' || TO_CHAR(\"stint\") || '|' || TO_CHAR(\"tmID\") || '|' || TO_CHAR(\"lgID\") || '|' || TO_CHAR(\"pos\") || '|' || TO_CHAR(\"GP\") || '|' || TO_CHAR(\"G\") || '|' || TO_CHAR(\"A\") || '|' || TO_CHAR(\"Pts\") || '|' || TO_CHAR(\"PIM\") || '|' || TO_CHAR(\"+/-\") || '|' || TO_CHAR(\"PPG\") || '|' || TO_CHAR(\"PPA\") || '|' || TO_CHAR(\"SHG\") || '|' || TO_CHAR(\"SHA\") || '|' || TO_CHAR(\"GWG\") || '|' || TO_CHAR(\"GTG\") || '|' || TO_CHAR(\"SOG\") || '|' || TO_CHAR(\"PostGP\") || '|' || TO_CHAR(\"PostG\") || '|' || TO_CHAR(\"PostA\") || '|' || TO_CHAR(\"PostPts\") || '|' || TO_CHAR(\"PostPIM\") || '|' || TO_CHAR(\"Post+/-\") || '|' || TO_CHAR(\"PostPPG\") || '|' || TO_CHAR(\"PostPPA\") || '|' || TO_CHAR(\"PostSHG\") || '|' || TO_CHAR(\"PostSHA\") || '|' || TO_CHAR(\"PostGWG\") || '|' || TO_CHAR(\"PostSOG\"), 'MD5')) || '_' || TO_CHAR(ROW_NUMBER() OVER (PARTITION BY STANDARD_HASH(TO_CHAR(\"playerID\") || '|' || TO_CHAR(\"year\") || '|' || TO_CHAR(\"stint\") || '|' || TO_CHAR(\"tmID\") || '|' || TO_CHAR(\"lgID\") || '|' || TO_CHAR(\"pos\") || '|' || TO_CHAR(\"GP\") || '|' || TO_CHAR(\"G\") || '|' || TO_CHAR(\"A\") || '|' || TO_CHAR(\"Pts\") || '|' || TO_CHAR(\"PIM\") || '|' || TO_CHAR(\"+/-\") || '|' || TO_CHAR(\"PPG\") || '|' || TO_CHAR(\"PPA\") || '|' || TO_CHAR(\"SHG\") || '|' || TO_CHAR(\"SHA\") || '|' || TO_CHAR(\"GWG\") || '|' || TO_CHAR(\"GTG\") || '|' || TO_CHAR(\"SOG\") || '|' || TO_CHAR(\"PostGP\") || '|' || TO_CHAR(\"PostG\") || '|' || TO_CHAR(\"PostA\") || '|' || TO_CHAR(\"PostPts\") || '|' || TO_CHAR(\"PostPIM\") || '|' || TO_CHAR(\"Post+/-\") || '|' || TO_CHAR(\"PostPPG\") || '|' || TO_CHAR(\"PostPPA\") || '|' || TO_CHAR(\"PostSHG\") || '|' || TO_CHAR(\"PostSHA\") || '|' || TO_CHAR(\"PostGWG\") || '|' || TO_CHAR(\"PostSOG\"), 'MD5') ORDER BY NULL)) AS \"_rowid\" FROM \"HOCKEY\".\"Scoring\" t" ] ;
+    rr:subjectMap [ rr:template "http://example.org/hockey/resource/Scoring/{\"_rowid\"}" ; rr:class <http://example.org/ontology#Scoring> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_playerID> ; rr:objectMap [ rr:column "\"playerID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_year> ; rr:objectMap [ rr:column "\"year\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_stint> ; rr:objectMap [ rr:column "\"stint\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_tmID> ; rr:objectMap [ rr:column "\"tmID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_lgID> ; rr:objectMap [ rr:column "\"lgID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_pos> ; rr:objectMap [ rr:column "\"pos\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_GP> ; rr:objectMap [ rr:column "\"GP\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_G> ; rr:objectMap [ rr:column "\"G\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_A> ; rr:objectMap [ rr:column "\"A\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_Pts> ; rr:objectMap [ rr:column "\"Pts\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_PIM> ; rr:objectMap [ rr:column "\"PIM\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_-> ; rr:objectMap [ rr:column "\"+/-\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_PPG> ; rr:objectMap [ rr:column "\"PPG\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_PPA> ; rr:objectMap [ rr:column "\"PPA\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_SHG> ; rr:objectMap [ rr:column "\"SHG\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_SHA> ; rr:objectMap [ rr:column "\"SHA\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_GWG> ; rr:objectMap [ rr:column "\"GWG\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_GTG> ; rr:objectMap [ rr:column "\"GTG\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_SOG> ; rr:objectMap [ rr:column "\"SOG\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_PostGP> ; rr:objectMap [ rr:column "\"PostGP\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_PostG> ; rr:objectMap [ rr:column "\"PostG\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_PostA> ; rr:objectMap [ rr:column "\"PostA\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_PostPts> ; rr:objectMap [ rr:column "\"PostPts\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_PostPIM> ; rr:objectMap [ rr:column "\"PostPIM\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_Post_-> ; rr:objectMap [ rr:column "\"Post+/-\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_PostPPG> ; rr:objectMap [ rr:column "\"PostPPG\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_PostPPA> ; rr:objectMap [ rr:column "\"PostPPA\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_PostSHG> ; rr:objectMap [ rr:column "\"PostSHG\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_PostSHA> ; rr:objectMap [ rr:column "\"PostSHA\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_PostGWG> ; rr:objectMap [ rr:column "\"PostGWG\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_PostSOG> ; rr:objectMap [ rr:column "\"PostSOG\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Scoring_hasTeams> ; rr:objectMap [ rr:template "http://example.org/hockey/resource/Teams/{\"year\"}/{\"tmID\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_ScoringSC a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT t.*, RAWTOHEX(STANDARD_HASH(TO_CHAR(\"playerID\") || '|' || TO_CHAR(\"year\") || '|' || TO_CHAR(\"tmID\") || '|' || TO_CHAR(\"lgID\") || '|' || TO_CHAR(\"pos\") || '|' || TO_CHAR(\"GP\") || '|' || TO_CHAR(\"G\") || '|' || TO_CHAR(\"A\") || '|' || TO_CHAR(\"Pts\") || '|' || TO_CHAR(\"PIM\"), 'MD5')) || '_' || TO_CHAR(ROW_NUMBER() OVER (PARTITION BY STANDARD_HASH(TO_CHAR(\"playerID\") || '|' || TO_CHAR(\"year\") || '|' || TO_CHAR(\"tmID\") || '|' || TO_CHAR(\"lgID\") || '|' || TO_CHAR(\"pos\") || '|' || TO_CHAR(\"GP\") || '|' || TO_CHAR(\"G\") || '|' || TO_CHAR(\"A\") || '|' || TO_CHAR(\"Pts\") || '|' || TO_CHAR(\"PIM\"), 'MD5') ORDER BY NULL)) AS \"_rowid\" FROM \"HOCKEY\".\"ScoringSC\" t" ] ;
+    rr:subjectMap [ rr:template "http://example.org/hockey/resource/ScoringSC/{\"_rowid\"}" ; rr:class <http://example.org/ontology#ScoringSC> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScoringSC_playerID> ; rr:objectMap [ rr:column "\"playerID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScoringSC_year> ; rr:objectMap [ rr:column "\"year\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScoringSC_tmID> ; rr:objectMap [ rr:column "\"tmID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScoringSC_lgID> ; rr:objectMap [ rr:column "\"lgID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScoringSC_pos> ; rr:objectMap [ rr:column "\"pos\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScoringSC_GP> ; rr:objectMap [ rr:column "\"GP\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScoringSC_G> ; rr:objectMap [ rr:column "\"G\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScoringSC_A> ; rr:objectMap [ rr:column "\"A\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScoringSC_Pts> ; rr:objectMap [ rr:column "\"Pts\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScoringSC_PIM> ; rr:objectMap [ rr:column "\"PIM\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScoringSC_hasTeams> ; rr:objectMap [ rr:template "http://example.org/hockey/resource/Teams/{\"year\"}/{\"tmID\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_ScoringShootout a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT t.*, RAWTOHEX(STANDARD_HASH(TO_CHAR(\"playerID\") || '|' || TO_CHAR(\"year\") || '|' || TO_CHAR(\"stint\") || '|' || TO_CHAR(\"tmID\") || '|' || TO_CHAR(\"S\") || '|' || TO_CHAR(\"G\") || '|' || TO_CHAR(\"GDG\"), 'MD5')) || '_' || TO_CHAR(ROW_NUMBER() OVER (PARTITION BY STANDARD_HASH(TO_CHAR(\"playerID\") || '|' || TO_CHAR(\"year\") || '|' || TO_CHAR(\"stint\") || '|' || TO_CHAR(\"tmID\") || '|' || TO_CHAR(\"S\") || '|' || TO_CHAR(\"G\") || '|' || TO_CHAR(\"GDG\"), 'MD5') ORDER BY NULL)) AS \"_rowid\" FROM \"HOCKEY\".\"ScoringShootout\" t" ] ;
+    rr:subjectMap [ rr:template "http://example.org/hockey/resource/ScoringShootout/{\"_rowid\"}" ; rr:class <http://example.org/ontology#ScoringShootout> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScoringShootout_playerID> ; rr:objectMap [ rr:column "\"playerID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScoringShootout_year> ; rr:objectMap [ rr:column "\"year\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScoringShootout_stint> ; rr:objectMap [ rr:column "\"stint\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScoringShootout_tmID> ; rr:objectMap [ rr:column "\"tmID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScoringShootout_S> ; rr:objectMap [ rr:column "\"S\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScoringShootout_G> ; rr:objectMap [ rr:column "\"G\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScoringShootout_GDG> ; rr:objectMap [ rr:column "\"GDG\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScoringShootout_hasTeams> ; rr:objectMap [ rr:template "http://example.org/hockey/resource/Teams/{\"year\"}/{\"tmID\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_ScoringSup a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT t.*, RAWTOHEX(STANDARD_HASH(TO_CHAR(\"playerID\") || '|' || TO_CHAR(\"year\") || '|' || TO_CHAR(\"PPA\") || '|' || TO_CHAR(\"SHA\"), 'MD5')) || '_' || TO_CHAR(ROW_NUMBER() OVER (PARTITION BY STANDARD_HASH(TO_CHAR(\"playerID\") || '|' || TO_CHAR(\"year\") || '|' || TO_CHAR(\"PPA\") || '|' || TO_CHAR(\"SHA\"), 'MD5') ORDER BY NULL)) AS \"_rowid\" FROM \"HOCKEY\".\"ScoringSup\" t" ] ;
+    rr:subjectMap [ rr:template "http://example.org/hockey/resource/ScoringSup/{\"_rowid\"}" ; rr:class <http://example.org/ontology#ScoringSup> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScoringSup_playerID> ; rr:objectMap [ rr:column "\"playerID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScoringSup_year> ; rr:objectMap [ rr:column "\"year\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScoringSup_PPA> ; rr:objectMap [ rr:column "\"PPA\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScoringSup_SHA> ; rr:objectMap [ rr:column "\"SHA\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_SeriesPost a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT t.*, RAWTOHEX(STANDARD_HASH(TO_CHAR(\"year\") || '|' || TO_CHAR(\"round\") || '|' || TO_CHAR(\"series\") || '|' || TO_CHAR(\"tmIDWinner\") || '|' || TO_CHAR(\"lgIDWinner\") || '|' || TO_CHAR(\"tmIDLoser\") || '|' || TO_CHAR(\"lgIDLoser\") || '|' || TO_CHAR(\"W\") || '|' || TO_CHAR(\"L\") || '|' || TO_CHAR(\"T\") || '|' || TO_CHAR(\"GoalsWinner\") || '|' || TO_CHAR(\"GoalsLoser\") || '|' || TO_CHAR(\"note\"), 'MD5')) || '_' || TO_CHAR(ROW_NUMBER() OVER (PARTITION BY STANDARD_HASH(TO_CHAR(\"year\") || '|' || TO_CHAR(\"round\") || '|' || TO_CHAR(\"series\") || '|' || TO_CHAR(\"tmIDWinner\") || '|' || TO_CHAR(\"lgIDWinner\") || '|' || TO_CHAR(\"tmIDLoser\") || '|' || TO_CHAR(\"lgIDLoser\") || '|' || TO_CHAR(\"W\") || '|' || TO_CHAR(\"L\") || '|' || TO_CHAR(\"T\") || '|' || TO_CHAR(\"GoalsWinner\") || '|' || TO_CHAR(\"GoalsLoser\") || '|' || TO_CHAR(\"note\"), 'MD5') ORDER BY NULL)) AS \"_rowid\" FROM \"HOCKEY\".\"SeriesPost\" t" ] ;
+    rr:subjectMap [ rr:template "http://example.org/hockey/resource/SeriesPost/{\"_rowid\"}" ; rr:class <http://example.org/ontology#SeriesPost> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SeriesPost_year> ; rr:objectMap [ rr:column "\"year\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SeriesPost_round> ; rr:objectMap [ rr:column "\"round\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SeriesPost_series> ; rr:objectMap [ rr:column "\"series\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SeriesPost_tmIDWinner> ; rr:objectMap [ rr:column "\"tmIDWinner\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SeriesPost_lgIDWinner> ; rr:objectMap [ rr:column "\"lgIDWinner\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SeriesPost_tmIDLoser> ; rr:objectMap [ rr:column "\"tmIDLoser\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SeriesPost_lgIDLoser> ; rr:objectMap [ rr:column "\"lgIDLoser\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SeriesPost_W> ; rr:objectMap [ rr:column "\"W\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SeriesPost_L> ; rr:objectMap [ rr:column "\"L\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SeriesPost_T> ; rr:objectMap [ rr:column "\"T\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SeriesPost_GoalsWinner> ; rr:objectMap [ rr:column "\"GoalsWinner\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SeriesPost_GoalsLoser> ; rr:objectMap [ rr:column "\"GoalsLoser\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SeriesPost_note> ; rr:objectMap [ rr:column "\"note\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SeriesPost_hasTeams> ; rr:objectMap [ rr:template "http://example.org/hockey/resource/Teams/{\"year\"}/{\"tmIDLoser\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SeriesPost_hasTeams_by_year_tmIDWinner> ; rr:objectMap [ rr:template "http://example.org/hockey/resource/Teams/{\"year\"}/{\"tmIDWinner\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_TeamSplits a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"HOCKEY\".\"TeamSplits\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/hockey/resource/TeamSplits/{\"year\"}/{\"tmID\"}" ; rr:class <http://example.org/ontology#TeamSplits> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_year> ; rr:objectMap [ rr:column "\"year\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_lgID> ; rr:objectMap [ rr:column "\"lgID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_tmID> ; rr:objectMap [ rr:column "\"tmID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_hW> ; rr:objectMap [ rr:column "\"hW\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_hL> ; rr:objectMap [ rr:column "\"hL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_hT> ; rr:objectMap [ rr:column "\"hT\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_hOTL> ; rr:objectMap [ rr:column "\"hOTL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_rW> ; rr:objectMap [ rr:column "\"rW\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_rL> ; rr:objectMap [ rr:column "\"rL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_rT> ; rr:objectMap [ rr:column "\"rT\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_rOTL> ; rr:objectMap [ rr:column "\"rOTL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_SepW> ; rr:objectMap [ rr:column "\"SepW\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_SepL> ; rr:objectMap [ rr:column "\"SepL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_SepT> ; rr:objectMap [ rr:column "\"SepT\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_SepOL> ; rr:objectMap [ rr:column "\"SepOL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_OctW> ; rr:objectMap [ rr:column "\"OctW\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_OctL> ; rr:objectMap [ rr:column "\"OctL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_OctT> ; rr:objectMap [ rr:column "\"OctT\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_OctOL> ; rr:objectMap [ rr:column "\"OctOL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_NovW> ; rr:objectMap [ rr:column "\"NovW\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_NovL> ; rr:objectMap [ rr:column "\"NovL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_NovT> ; rr:objectMap [ rr:column "\"NovT\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_NovOL> ; rr:objectMap [ rr:column "\"NovOL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_DecW> ; rr:objectMap [ rr:column "\"DecW\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_DecL> ; rr:objectMap [ rr:column "\"DecL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_DecT> ; rr:objectMap [ rr:column "\"DecT\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_DecOL> ; rr:objectMap [ rr:column "\"DecOL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_JanW> ; rr:objectMap [ rr:column "\"JanW\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_JanL> ; rr:objectMap [ rr:column "\"JanL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_JanT> ; rr:objectMap [ rr:column "\"JanT\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_JanOL> ; rr:objectMap [ rr:column "\"JanOL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_FebW> ; rr:objectMap [ rr:column "\"FebW\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_FebL> ; rr:objectMap [ rr:column "\"FebL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_FebT> ; rr:objectMap [ rr:column "\"FebT\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_FebOL> ; rr:objectMap [ rr:column "\"FebOL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_MarW> ; rr:objectMap [ rr:column "\"MarW\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_MarL> ; rr:objectMap [ rr:column "\"MarL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_MarT> ; rr:objectMap [ rr:column "\"MarT\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_MarOL> ; rr:objectMap [ rr:column "\"MarOL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_AprW> ; rr:objectMap [ rr:column "\"AprW\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_AprL> ; rr:objectMap [ rr:column "\"AprL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_AprT> ; rr:objectMap [ rr:column "\"AprT\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_AprOL> ; rr:objectMap [ rr:column "\"AprOL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamSplits_hasTeams> ; rr:objectMap [ rr:template "http://example.org/hockey/resource/Teams/{\"year\"}/{\"tmID\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_TeamVsTeam a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"HOCKEY\".\"TeamVsTeam\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/hockey/resource/TeamVsTeam/{\"year\"}/{\"tmID\"}/{\"oppID\"}" ; rr:class <http://example.org/ontology#TeamVsTeam> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamVsTeam_year> ; rr:objectMap [ rr:column "\"year\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamVsTeam_lgID> ; rr:objectMap [ rr:column "\"lgID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamVsTeam_tmID> ; rr:objectMap [ rr:column "\"tmID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamVsTeam_oppID> ; rr:objectMap [ rr:column "\"oppID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamVsTeam_W> ; rr:objectMap [ rr:column "\"W\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamVsTeam_L> ; rr:objectMap [ rr:column "\"L\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamVsTeam_T> ; rr:objectMap [ rr:column "\"T\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamVsTeam_OTL> ; rr:objectMap [ rr:column "\"OTL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamVsTeam_hasTeams> ; rr:objectMap [ rr:template "http://example.org/hockey/resource/Teams/{\"year\"}/{\"oppID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamVsTeam_hasTeams_by_year_tmID> ; rr:objectMap [ rr:template "http://example.org/hockey/resource/Teams/{\"year\"}/{\"tmID\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_Teams a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"HOCKEY\".\"Teams\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/hockey/resource/Teams/{\"year\"}/{\"tmID\"}" ; rr:class <http://example.org/ontology#Teams> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_year> ; rr:objectMap [ rr:column "\"year\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_lgID> ; rr:objectMap [ rr:column "\"lgID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_tmID> ; rr:objectMap [ rr:column "\"tmID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_franchID> ; rr:objectMap [ rr:column "\"franchID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_confID> ; rr:objectMap [ rr:column "\"confID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_divID> ; rr:objectMap [ rr:column "\"divID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_rank> ; rr:objectMap [ rr:column "\"rank\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_playoff> ; rr:objectMap [ rr:column "\"playoff\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_G> ; rr:objectMap [ rr:column "\"G\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_W> ; rr:objectMap [ rr:column "\"W\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_L> ; rr:objectMap [ rr:column "\"L\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_T> ; rr:objectMap [ rr:column "\"T\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_OTL> ; rr:objectMap [ rr:column "\"OTL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_Pts> ; rr:objectMap [ rr:column "\"Pts\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_SoW> ; rr:objectMap [ rr:column "\"SoW\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_SoL> ; rr:objectMap [ rr:column "\"SoL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_GF> ; rr:objectMap [ rr:column "\"GF\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_GA> ; rr:objectMap [ rr:column "\"GA\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_name> ; rr:objectMap [ rr:column "\"name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_PIM> ; rr:objectMap [ rr:column "\"PIM\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_BenchMinor> ; rr:objectMap [ rr:column "\"BenchMinor\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_PPG> ; rr:objectMap [ rr:column "\"PPG\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_PPC> ; rr:objectMap [ rr:column "\"PPC\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_SHA> ; rr:objectMap [ rr:column "\"SHA\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_PKG> ; rr:objectMap [ rr:column "\"PKG\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_PKC> ; rr:objectMap [ rr:column "\"PKC\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Teams_SHF> ; rr:objectMap [ rr:column "\"SHF\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_TeamsHalf a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"HOCKEY\".\"TeamsHalf\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/hockey/resource/TeamsHalf/{\"year\"}/{\"tmID\"}/{\"half\"}" ; rr:class <http://example.org/ontology#TeamsHalf> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsHalf_year> ; rr:objectMap [ rr:column "\"year\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsHalf_lgID> ; rr:objectMap [ rr:column "\"lgID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsHalf_tmID> ; rr:objectMap [ rr:column "\"tmID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsHalf_half> ; rr:objectMap [ rr:column "\"half\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsHalf_rank> ; rr:objectMap [ rr:column "\"rank\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsHalf_G> ; rr:objectMap [ rr:column "\"G\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsHalf_W> ; rr:objectMap [ rr:column "\"W\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsHalf_L> ; rr:objectMap [ rr:column "\"L\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsHalf_T> ; rr:objectMap [ rr:column "\"T\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsHalf_GF> ; rr:objectMap [ rr:column "\"GF\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsHalf_GA> ; rr:objectMap [ rr:column "\"GA\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsHalf_hasTeams> ; rr:objectMap [ rr:template "http://example.org/hockey/resource/Teams/{\"year\"}/{\"tmID\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_TeamsPost a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"HOCKEY\".\"TeamsPost\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/hockey/resource/TeamsPost/{\"year\"}/{\"tmID\"}" ; rr:class <http://example.org/ontology#TeamsPost> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsPost_year> ; rr:objectMap [ rr:column "\"year\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsPost_lgID> ; rr:objectMap [ rr:column "\"lgID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsPost_tmID> ; rr:objectMap [ rr:column "\"tmID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsPost_G> ; rr:objectMap [ rr:column "\"G\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsPost_W> ; rr:objectMap [ rr:column "\"W\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsPost_L> ; rr:objectMap [ rr:column "\"L\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsPost_T> ; rr:objectMap [ rr:column "\"T\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsPost_GF> ; rr:objectMap [ rr:column "\"GF\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsPost_GA> ; rr:objectMap [ rr:column "\"GA\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsPost_PIM> ; rr:objectMap [ rr:column "\"PIM\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsPost_BenchMinor> ; rr:objectMap [ rr:column "\"BenchMinor\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsPost_PPG> ; rr:objectMap [ rr:column "\"PPG\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsPost_PPC> ; rr:objectMap [ rr:column "\"PPC\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsPost_SHA> ; rr:objectMap [ rr:column "\"SHA\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsPost_PKG> ; rr:objectMap [ rr:column "\"PKG\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsPost_PKC> ; rr:objectMap [ rr:column "\"PKC\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsPost_SHF> ; rr:objectMap [ rr:column "\"SHF\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsPost_hasTeams> ; rr:objectMap [ rr:template "http://example.org/hockey/resource/Teams/{\"year\"}/{\"tmID\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_TeamsSC a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"HOCKEY\".\"TeamsSC\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/hockey/resource/TeamsSC/{\"year\"}/{\"tmID\"}" ; rr:class <http://example.org/ontology#TeamsSC> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsSC_year> ; rr:objectMap [ rr:column "\"year\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsSC_lgID> ; rr:objectMap [ rr:column "\"lgID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsSC_tmID> ; rr:objectMap [ rr:column "\"tmID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsSC_G> ; rr:objectMap [ rr:column "\"G\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsSC_W> ; rr:objectMap [ rr:column "\"W\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsSC_L> ; rr:objectMap [ rr:column "\"L\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsSC_T> ; rr:objectMap [ rr:column "\"T\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsSC_GF> ; rr:objectMap [ rr:column "\"GF\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsSC_GA> ; rr:objectMap [ rr:column "\"GA\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsSC_PIM> ; rr:objectMap [ rr:column "\"PIM\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TeamsSC_hasTeams> ; rr:objectMap [ rr:template "http://example.org/hockey/resource/Teams/{\"year\"}/{\"tmID\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_abbrev a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"HOCKEY\".\"abbrev\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/hockey/resource/abbrev/{\"Type\"}/{\"Code\"}" ; rr:class <http://example.org/ontology#Abbrev> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#abbrev_Type> ; rr:objectMap [ rr:column "\"Type\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#abbrev_Code> ; rr:objectMap [ rr:column "\"Code\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#abbrev_Fullname> ; rr:objectMap [ rr:column "\"Fullname\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .

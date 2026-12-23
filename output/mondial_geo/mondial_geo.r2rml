@@ -1,0 +1,299 @@
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <http://example.org/ontology#> .
+@prefix map: <http://example.org/mondial_geo/mapping#> .
+
+map:TM_borders a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"borders\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/borders/{\"Country1\"}/{\"Country2\"}" ; rr:class <http://example.org/ontology#Borders> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#borders_hasCountry_by_Country1> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country1\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#borders_hasCountry_by_Country2> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country2\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#borders_Length> ; rr:objectMap [ rr:column "\"Length\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_city a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"city\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/city/{\"Name\"}/{\"Province\"}" ; rr:class <http://example.org/ontology#City> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#city_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#city_hasCountry> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#city_Province> ; rr:objectMap [ rr:column "\"Province\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#city_Population> ; rr:objectMap [ rr:column "\"Population\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#city_Longitude> ; rr:objectMap [ rr:column "\"Longitude\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#city_Latitude> ; rr:objectMap [ rr:column "\"Latitude\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#city_hasProvince> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/province/{\"Province\"}/{\"Country\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_continent a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"continent\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/continent/{\"Name\"}" ; rr:class <http://example.org/ontology#Continent> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#continent_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#continent_Area> ; rr:objectMap [ rr:column "\"Area\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_country a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"country\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Code\"}" ; rr:class <http://example.org/ontology#Country> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#country_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#country_Code> ; rr:objectMap [ rr:column "\"Code\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#country_Capital> ; rr:objectMap [ rr:column "\"Capital\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#country_Province> ; rr:objectMap [ rr:column "\"Province\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#country_Area> ; rr:objectMap [ rr:column "\"Area\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#country_Population> ; rr:objectMap [ rr:column "\"Population\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] .
+
+map:TM_desert a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"desert\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/desert/{\"Name\"}" ; rr:class <http://example.org/ontology#Desert> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#desert_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#desert_Area> ; rr:objectMap [ rr:column "\"Area\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#desert_Longitude> ; rr:objectMap [ rr:column "\"Longitude\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#desert_Latitude> ; rr:objectMap [ rr:column "\"Latitude\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_economy a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"economy\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/economy/{\"Country\"}" ; rr:class <http://example.org/ontology#Economy> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#economy_hasCountry> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#economy_GDP> ; rr:objectMap [ rr:column "\"GDP\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#economy_Agriculture> ; rr:objectMap [ rr:column "\"Agriculture\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#economy_Service> ; rr:objectMap [ rr:column "\"Service\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#economy_Industry> ; rr:objectMap [ rr:column "\"Industry\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#economy_Inflation> ; rr:objectMap [ rr:column "\"Inflation\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_encompasses a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"encompasses\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/encompasses/{\"Country\"}/{\"Continent\"}" ; rr:class <http://example.org/ontology#Encompasses> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#encompasses_hasCountry> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#encompasses_hasContinent> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/continent/{\"Continent\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#encompasses_Percentage> ; rr:objectMap [ rr:column "\"Percentage\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_ethnicGroup a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"ethnicGroup\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/ethnicGroup/{\"Country\"}/{\"Name\"}" ; rr:class <http://example.org/ontology#EthnicGroup> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ethnicGroup_hasCountry> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ethnicGroup_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ethnicGroup_Percentage> ; rr:objectMap [ rr:column "\"Percentage\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_geo_desert a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"geo_desert\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/geo_desert/{\"Desert\"}/{\"Country\"}/{\"Province\"}" ; rr:class <http://example.org/ontology#GeoDesert> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_desert_hasDesert> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/desert/{\"Desert\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_desert_hasCountry> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_desert_Province> ; rr:objectMap [ rr:column "\"Province\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_desert_hasProvince> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/province/{\"Province\"}/{\"Country\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_geo_estuary a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"geo_estuary\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/geo_estuary/{\"River\"}/{\"Country\"}/{\"Province\"}" ; rr:class <http://example.org/ontology#GeoEstuary> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_estuary_hasRiver> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/river/{\"River\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_estuary_hasCountry> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_estuary_Province> ; rr:objectMap [ rr:column "\"Province\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_estuary_hasProvince> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/province/{\"Province\"}/{\"Country\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_geo_island a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"geo_island\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/geo_island/{\"Island\"}/{\"Country\"}/{\"Province\"}" ; rr:class <http://example.org/ontology#GeoIsland> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_island_hasIsland> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/island/{\"Island\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_island_hasCountry> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_island_Province> ; rr:objectMap [ rr:column "\"Province\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_island_hasProvince> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/province/{\"Province\"}/{\"Country\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_geo_lake a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"geo_lake\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/geo_lake/{\"Lake\"}/{\"Country\"}/{\"Province\"}" ; rr:class <http://example.org/ontology#GeoLake> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_lake_hasLake> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/lake/{\"Lake\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_lake_hasCountry> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_lake_Province> ; rr:objectMap [ rr:column "\"Province\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_lake_hasProvince> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/province/{\"Province\"}/{\"Country\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_geo_mountain a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"geo_mountain\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/geo_mountain/{\"Mountain\"}/{\"Country\"}/{\"Province\"}" ; rr:class <http://example.org/ontology#GeoMountain> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_mountain_hasMountain> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/mountain/{\"Mountain\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_mountain_hasCountry> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_mountain_Province> ; rr:objectMap [ rr:column "\"Province\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_mountain_hasProvince> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/province/{\"Province\"}/{\"Country\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_geo_river a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"geo_river\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/geo_river/{\"River\"}/{\"Country\"}/{\"Province\"}" ; rr:class <http://example.org/ontology#GeoRiver> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_river_hasRiver> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/river/{\"River\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_river_hasCountry> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_river_Province> ; rr:objectMap [ rr:column "\"Province\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_river_hasProvince> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/province/{\"Province\"}/{\"Country\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_geo_sea a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"geo_sea\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/geo_sea/{\"Sea\"}/{\"Country\"}/{\"Province\"}" ; rr:class <http://example.org/ontology#GeoSea> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_sea_hasSea> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/sea/{\"Sea\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_sea_hasCountry> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_sea_Province> ; rr:objectMap [ rr:column "\"Province\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_sea_hasProvince> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/province/{\"Province\"}/{\"Country\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_geo_source a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"geo_source\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/geo_source/{\"River\"}/{\"Country\"}/{\"Province\"}" ; rr:class <http://example.org/ontology#GeoSource> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_source_hasRiver> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/river/{\"River\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_source_hasCountry> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_source_Province> ; rr:objectMap [ rr:column "\"Province\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#geo_source_hasProvince> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/province/{\"Province\"}/{\"Country\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_isMember a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"isMember\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/isMember/{\"Country\"}/{\"Organization\"}" ; rr:class <http://example.org/ontology#IsMember> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#isMember_hasCountry> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#isMember_hasOrganization> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/organization/{\"Organization\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#isMember_Type> ; rr:objectMap [ rr:column "\"Type\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_island a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"island\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/island/{\"Name\"}" ; rr:class <http://example.org/ontology#Island> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#island_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#island_Islands> ; rr:objectMap [ rr:column "\"Islands\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#island_Area> ; rr:objectMap [ rr:column "\"Area\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#island_Height> ; rr:objectMap [ rr:column "\"Height\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#island_Type> ; rr:objectMap [ rr:column "\"Type\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#island_Longitude> ; rr:objectMap [ rr:column "\"Longitude\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#island_Latitude> ; rr:objectMap [ rr:column "\"Latitude\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_islandIn a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT t.*, RAWTOHEX(STANDARD_HASH(TO_CHAR(\"Island\") || '|' || TO_CHAR(\"Sea\") || '|' || TO_CHAR(\"Lake\") || '|' || TO_CHAR(\"River\"), 'MD5')) || '_' || TO_CHAR(ROW_NUMBER() OVER (PARTITION BY STANDARD_HASH(TO_CHAR(\"Island\") || '|' || TO_CHAR(\"Sea\") || '|' || TO_CHAR(\"Lake\") || '|' || TO_CHAR(\"River\"), 'MD5') ORDER BY NULL)) AS \"_rowid\" FROM \"MONDIAL_GEO\".\"islandIn\" t" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/islandIn/{\"_rowid\"}" ; rr:class <http://example.org/ontology#IslandIn> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#islandIn_hasIsland> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/island/{\"Island\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#islandIn_hasSea> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/sea/{\"Sea\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#islandIn_hasLake> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/lake/{\"Lake\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#islandIn_hasRiver> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/river/{\"River\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_lake a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"lake\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/lake/{\"Name\"}" ; rr:class <http://example.org/ontology#Lake> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#lake_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#lake_Area> ; rr:objectMap [ rr:column "\"Area\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#lake_Depth> ; rr:objectMap [ rr:column "\"Depth\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#lake_Altitude> ; rr:objectMap [ rr:column "\"Altitude\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#lake_Type> ; rr:objectMap [ rr:column "\"Type\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#lake_River> ; rr:objectMap [ rr:column "\"River\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#lake_Longitude> ; rr:objectMap [ rr:column "\"Longitude\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#lake_Latitude> ; rr:objectMap [ rr:column "\"Latitude\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_language a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"language\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/language/{\"Country\"}/{\"Name\"}" ; rr:class <http://example.org/ontology#Language> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#language_hasCountry> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#language_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#language_Percentage> ; rr:objectMap [ rr:column "\"Percentage\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_located a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT t.*, RAWTOHEX(STANDARD_HASH(TO_CHAR(\"City\") || '|' || TO_CHAR(\"Province\") || '|' || TO_CHAR(\"Country\") || '|' || TO_CHAR(\"River\") || '|' || TO_CHAR(\"Lake\") || '|' || TO_CHAR(\"Sea\"), 'MD5')) || '_' || TO_CHAR(ROW_NUMBER() OVER (PARTITION BY STANDARD_HASH(TO_CHAR(\"City\") || '|' || TO_CHAR(\"Province\") || '|' || TO_CHAR(\"Country\") || '|' || TO_CHAR(\"River\") || '|' || TO_CHAR(\"Lake\") || '|' || TO_CHAR(\"Sea\"), 'MD5') ORDER BY NULL)) AS \"_rowid\" FROM \"MONDIAL_GEO\".\"located\" t" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/located/{\"_rowid\"}" ; rr:class <http://example.org/ontology#Located> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#located_City> ; rr:objectMap [ rr:column "\"City\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#located_Province> ; rr:objectMap [ rr:column "\"Province\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#located_hasCountry> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#located_hasRiver> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/river/{\"River\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#located_hasLake> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/lake/{\"Lake\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#located_hasSea> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/sea/{\"Sea\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#located_hasProvince> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/province/{\"Province\"}/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#located_hasCity> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/city/{\"City\"}/{\"Province\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_locatedOn a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"locatedOn\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/locatedOn/{\"City\"}/{\"Province\"}/{\"Country\"}/{\"Island\"}" ; rr:class <http://example.org/ontology#LocatedOn> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#locatedOn_City> ; rr:objectMap [ rr:column "\"City\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#locatedOn_Province> ; rr:objectMap [ rr:column "\"Province\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#locatedOn_hasCountry> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#locatedOn_hasIsland> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/island/{\"Island\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#locatedOn_hasProvince> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/province/{\"Province\"}/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#locatedOn_hasCity> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/city/{\"City\"}/{\"Province\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_mergesWith a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"mergesWith\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/mergesWith/{\"Sea1\"}/{\"Sea2\"}" ; rr:class <http://example.org/ontology#MergesWith> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#mergesWith_hasSea_by_Sea1> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/sea/{\"Sea1\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#mergesWith_hasSea_by_Sea2> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/sea/{\"Sea2\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_mountain a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"mountain\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/mountain/{\"Name\"}" ; rr:class <http://example.org/ontology#Mountain> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#mountain_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#mountain_Mountains> ; rr:objectMap [ rr:column "\"Mountains\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#mountain_Height> ; rr:objectMap [ rr:column "\"Height\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#mountain_Type> ; rr:objectMap [ rr:column "\"Type\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#mountain_Longitude> ; rr:objectMap [ rr:column "\"Longitude\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#mountain_Latitude> ; rr:objectMap [ rr:column "\"Latitude\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_mountainOnIsland a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"mountainOnIsland\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/mountainOnIsland/{\"Mountain\"}/{\"Island\"}" ; rr:class <http://example.org/ontology#MountainOnIsland> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#mountainOnIsland_hasMountain> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/mountain/{\"Mountain\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#mountainOnIsland_hasIsland> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/island/{\"Island\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_organization a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"organization\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/organization/{\"Abbreviation\"}" ; rr:class <http://example.org/ontology#Organization> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#organization_Abbreviation> ; rr:objectMap [ rr:column "\"Abbreviation\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#organization_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#organization_City> ; rr:objectMap [ rr:column "\"City\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#organization_hasCountry> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#organization_Province> ; rr:objectMap [ rr:column "\"Province\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#organization_Established> ; rr:objectMap [ rr:column "\"Established\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#organization_hasProvince> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/province/{\"Province\"}/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#organization_hasCity> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/city/{\"City\"}/{\"Province\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_politics a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"politics\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/politics/{\"Country\"}" ; rr:class <http://example.org/ontology#Politics> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#politics_hasCountry_by_Country> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#politics_Independence> ; rr:objectMap [ rr:column "\"Independence\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#politics_hasCountry_by_Dependent> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Dependent\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#politics_Government> ; rr:objectMap [ rr:column "\"Government\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_population a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"population\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/population/{\"Country\"}" ; rr:class <http://example.org/ontology#Population> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#population_hasCountry> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#population_Population_Growth> ; rr:objectMap [ rr:column "\"Population_Growth\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#population_Infant_Mortality> ; rr:objectMap [ rr:column "\"Infant_Mortality\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_province a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"province\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/province/{\"Name\"}/{\"Country\"}" ; rr:class <http://example.org/ontology#Province> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#province_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#province_hasCountry> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#province_Population> ; rr:objectMap [ rr:column "\"Population\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#province_Area> ; rr:objectMap [ rr:column "\"Area\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#province_Capital> ; rr:objectMap [ rr:column "\"Capital\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#province_CapProv> ; rr:objectMap [ rr:column "\"CapProv\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_religion a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"religion\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/religion/{\"Country\"}/{\"Name\"}" ; rr:class <http://example.org/ontology#Religion> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#religion_hasCountry> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#religion_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#religion_Percentage> ; rr:objectMap [ rr:column "\"Percentage\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_river a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"river\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/river/{\"Name\"}" ; rr:class <http://example.org/ontology#River> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#river_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#river_River> ; rr:objectMap [ rr:column "\"River\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#river_hasLake> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/lake/{\"Lake\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#river_Sea> ; rr:objectMap [ rr:column "\"Sea\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#river_Length> ; rr:objectMap [ rr:column "\"Length\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#river_SourceLongitude> ; rr:objectMap [ rr:column "\"SourceLongitude\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#river_SourceLatitude> ; rr:objectMap [ rr:column "\"SourceLatitude\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#river_Mountains> ; rr:objectMap [ rr:column "\"Mountains\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#river_SourceAltitude> ; rr:objectMap [ rr:column "\"SourceAltitude\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#river_EstuaryLongitude> ; rr:objectMap [ rr:column "\"EstuaryLongitude\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#river_EstuaryLatitude> ; rr:objectMap [ rr:column "\"EstuaryLatitude\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_sea a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"sea\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/sea/{\"Name\"}" ; rr:class <http://example.org/ontology#Sea> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#sea_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#sea_Depth> ; rr:objectMap [ rr:column "\"Depth\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_target a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"target\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/target/{\"Country\"}" ; rr:class <http://example.org/ontology#Target> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#target_hasCountry> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/country/{\"Country\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#target_Target> ; rr:objectMap [ rr:column "\"Target\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_mountainOnIsland__link__mountainOnIsland_mountainLocatedOnIsland a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"MONDIAL_GEO\".\"mountainOnIsland\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/mondial_geo/resource/mountain/{\"Mountain\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#mountainOnIsland_mountainLocatedOnIsland> ; rr:objectMap [ rr:template "http://example.org/mondial_geo/resource/island/{\"Island\"}" ; rr:termType rr:IRI ] ] .
